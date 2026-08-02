@@ -132,6 +132,7 @@ const EDU = [
     { type:'curso', title:'La atención a la diversidad en infantil, primaria y secundaria', org:'Universidad Camilo José Cela (UCJC)', year:'2023' },
     { type:'curso', title:'El método Montessori', org:'Universidad Camilo José Cela (UCJC)', year:'2023' },
     { type:'curso', title:'La intervención con alumnos con trastorno del espectro autista en las distintas etapas educativas', org:'Universidad Francisco de Vitoria (UFV)', year:'2023' },
+    { type:'curso', title:'Manejo del bullying en el ámbito educativo', org:'Universidad Francisco de Vitoria (UFV)', year:'2023' },
     //  OTROS (coche y manipulador de alimentos)
     { type:'otro', title:'Carnet de conducir', org:'Permiso tipo B', year:'' },
     { type:'otro', title:'Carnet de manipulador de alimentos', org:'', year:'' },
@@ -156,11 +157,21 @@ const PROJECTS = [
     long:'Un cuento de elaboración propia en el que Rita se muda a un nuevo vecindario y conoce a sus nuevos vecinos, conociendo así los diferentes tipos de familias que existen.',
     images:['un-arbol-para-mi-familia-portada.jpeg','un-arbol-para-mi-familia-2.jpeg','un-arbol-para-mi-familia-3.jpeg','un-arbol-para-mi-familia-4.jpeg','un-arbol-para-mi-familia-5.jpeg','un-arbol-para-mi-familia-6.jpeg'],
     highlights:['Ilustraciones originales hechas a mano.','Trabajo de la diversidad familiar.'] },
+  { id:'luna', cat:'cuentos', title:'Luna y el espejo del corazón', published:'Publicado',
+    short:'Cuento ilustrado publicado para trabajar la autoestima.',
+    long:'Cuento ilustrado publicado y destinado a trabajar la autoestima de los niños.',
+    images:['luna-y-el-espejo-del-corazon-portada.jpeg','luna-y-el-espejo-del-corazon-2.jpeg','luna-y-el-espejo-del-corazon-3.jpeg','luna-y-el-espejo-del-corazon-4.jpeg','luna-y-el-espejo-del-corazon-5.jpeg','luna-y-el-espejo-del-corazon-6.jpeg'],
+    highlights:['Ilustraciones propias.','Fomenta la autoestima y la aceptación de uno mismo.','Kit de herramientas con ejercicios para padres y educadores.'] },
   { id:'bosque', cat:'aula', title:'El bosque',
     short:'Proyecto de aula trimestral con centro de interés el bosque.',
     long:'Un proyecto de aula trimestral basado en metodologías activas con centro de interés "El Bosque".',
     images:['el-bosque-portada.jpeg','el-bosque-2.jpeg','el-bosque-3.jpeg','el-bosque-4.jpeg','el-bosque-5.jpeg'],
     highlights:['Aprendizaje significativo: el alumnado investiga y descubre el ecosistema del bosque.','Trabajo cooperativo.','Producto final: creación del mural del bosque y lapbook sobre el bosque.'] },
+  { id:'prehistoria', cat:'aula', title:'La prehistoria',
+    short:'ABP sobre la prehistoria con metodologías activas.',
+    long:'Aprendizaje basado en proyectos (ABP) sobre la prehistoria.',
+    images:['la-prehistoria-portada.jpeg','la-prehistoria-2.jpeg','la-prehistoria-3.jpeg','la-prehistoria-4.jpeg','la-prehistoria-5.jpeg','la-prehistoria-6.jpeg','la-prehistoria-7.jpeg','la-prehistoria-8.jpeg'],
+    highlights:['Investigación sobre la prehistoria.','Metodologías activas.','Creación de un producto final acorde a la investigación.'] },
   { id:'bandeja', cat:'actividades', title:'Bandeja sensorial',
     short:'Recurso manipulativo para la exploración sensorial y el juego.',
     long:'Recurso manipulativo que favorece la exploración sensorial, la motricidad fina, la creatividad y el aprendizaje a través de la experimentación y el juego.',
@@ -289,6 +300,7 @@ function render(){
       <div style="position:relative;${cardMediaStyle};background:${p.tint}">
         ${p.images && p.images.length ? `<img src="${imgSrc(p.images[0])}" alt="${esc(p.title)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : imgSlot(t.slotHint,'rect')}
         <span style="position:absolute;top:10px;left:10px;z-index:3;font-family:'Quicksand';font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:${p.catColor};padding:4px 10px;border-radius:999px;pointer-events:none">${esc(p.catLabel)}</span>
+        ${p.published?`<span style="position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;font-family:'Quicksand';font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--honey);padding:4px 10px 4px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(65,52,41,.18);pointer-events:none">📖 ${esc(p.published)}</span>`:''}
       </div>
       <div style="padding:16px 18px 18px">
         <h3 style="font-family:'Quicksand';font-weight:700;font-size:17px;margin:0 0 6px;line-height:1.2">${esc(p.title)}</h3>
@@ -345,6 +357,7 @@ function render(){
         <div style="position:relative;height:240px;background:${openProj.tint}">
           ${modalImgs.length ? carousel(modalImgs,{zoom:true}) : imgSlot(t.slotHint,'rect')}
           <span style="position:absolute;top:14px;left:14px;z-index:5;font-family:'Quicksand';font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:${openProj.catColor};padding:5px 12px;border-radius:999px;pointer-events:none">${esc(openProj.catLabel)}</span>
+          ${openProj.published?`<span style="position:absolute;top:48px;left:14px;z-index:5;display:inline-flex;align-items:center;gap:5px;font-family:'Quicksand';font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--honey);padding:5px 12px 5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(65,52,41,.22);pointer-events:none">📖 ${esc(openProj.published)}</span>`:''}
           <button data-x="modal" aria-label="Cerrar" style="position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
         <div style="padding:26px 28px 30px">
