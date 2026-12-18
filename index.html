@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nadia Monge · Portafolio de Educación Infantil</title>
+<title>Nadia Monge</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23EC8763'/><text x='50' y='54' font-family='Georgia,serif' font-size='48' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='central'>Nm</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,12 +23,57 @@
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  @keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes blobSpin{to{transform:rotate(360deg)}}
+  .avatar-wrap{animation:avatarFloat 6s ease-in-out infinite}
+  .avatar-blob{transform-origin:50% 50%;animation:blobSpin 22s linear infinite}
+  .avatar-img{transition:transform .4s ease;cursor:pointer}
+  .avatar-img:hover{transform:scale(1.04)}
+  @keyframes floatySlow{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-14px)}}
+  .blob-a{animation:floaty 9s ease-in-out infinite}
+  .blob-b{animation:floatySlow 11s ease-in-out infinite}
+  .blob-c{animation:drift 13s ease-in-out infinite}
+  @keyframes latido{0%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}24%{transform:scale(1.035)}32%,100%{transform:scale(1)}}
+  .cta-latido{transform-origin:center;animation:latido 3s ease-in-out infinite}
+  #bg-bubbles{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .bubble{position:absolute;border-radius:50%;filter:blur(1px);will-change:transform,opacity}
+  @keyframes bubRise{0%{transform:translateY(16vh) scale(.8);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-116vh) scale(1.15);opacity:0}}
+  @keyframes bubCrossLR{0%{transform:translate(-24vw,0) scale(.85);opacity:0}18%{opacity:.45}82%{opacity:.45}100%{transform:translate(124vw,-12vh) scale(1.2);opacity:0}}
+  @keyframes bubCrossRL{0%{transform:translate(24vw,0) scale(1.1);opacity:0}18%{opacity:.4}82%{opacity:.4}100%{transform:translate(-124vw,10vh) scale(.8);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.avatar-wrap,.avatar-blob,.blob-a,.blob-b,.blob-c,.cta-latido{animation:none}#bg-bubbles{display:none}}
+  @media(max-width:780px){
+    #inicio{padding-top:84px !important;padding-bottom:40px !important}
+    .hero-photo{position:absolute !important;top:46px !important;right:clamp(8px,2vw,24px) !important;justify-self:auto !important;margin:0 !important;z-index:2}
+    .avatar-wrap{width:140px !important;height:140px !important}
+    .hero-text{padding-right:150px}
+    .hero-cta{flex-wrap:nowrap !important;margin-right:-150px !important;gap:10px !important}
+    .hero-cta a{padding-left:18px !important;padding-right:18px !important;white-space:nowrap}
+    .hero-name{white-space:nowrap;font-size:clamp(26px,7.4vw,40px) !important}
+  }
   .img-slot{position:absolute;inset:0;z-index:1;display:grid;place-items:center;gap:8px;text-align:center;
     color:var(--muted);font-family:'Quicksand';font-weight:600;font-size:13px;padding:14px;
     background:repeating-linear-gradient(45deg,rgba(140,124,108,.05) 0 10px,transparent 10px 20px)}
   .img-slot.circle{border-radius:50%}
   .img-slot .cam{font-size:26px;opacity:.55}
   .card-btn:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(65,52,41,.12)!important}
+  .edu-grouptitle{font-family:'Quicksand';font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .cursos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .curso-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+  .curso-item .ci-icon{width:34px;height:34px;border-radius:9px;background:rgba(127,176,214,.16);display:grid;place-items:center;flex:none;color:#3E7FB0}
+  .curso-item .ci-text{min-width:0;flex:1 1 auto}
+  .curso-item .ci-title{font-family:'Quicksand';font-weight:600;font-size:14.5px;line-height:1.25}
+  .curso-item .ci-org{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .curso-item .ci-year{margin-left:auto;flex:none;color:#3E7FB0;font-family:'Quicksand';font-weight:700;font-size:12.5px;padding-left:10px}
+  @media(max-width:640px){
+    .cursos-grid{grid-template-columns:1fr;gap:14px}
+    .curso-item{align-items:flex-start;background:rgba(127,176,214,.16);border:none;border-radius:14px;padding:16px 18px;gap:13px}
+    .curso-item .ci-icon{width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+    .curso-item .ci-icon svg{width:20px;height:20px}
+    .curso-item .ci-title{font-weight:700;font-size:15.5px}
+    .curso-item .ci-org{font-size:13.5px;margin-top:2px}
+    .curso-item .ci-year{align-self:flex-start;margin-left:auto;padding-left:10px;flex:none}
+  }
   nav a.navlink:hover{opacity:1!important}
   .nav-burger{display:none}
   .contact-grid{grid-template-columns:1fr 1fr}
@@ -50,6 +96,7 @@
 </style>
 </head>
 <body>
+<div id="bg-bubbles" aria-hidden="true"></div>
 <div id="app" style="position:relative;overflow:hidden"></div>
 
 <script>
@@ -97,7 +144,13 @@ const CONTENT = {
       { icon:'🧠', name:'Neuroeducación', detail:'metacognición, curiosidad y emoción' },
       { icon:'💡', name:'Pensamiento creativo', detail:'Design Thinking, SCAMPER y Pensamiento Lateral' },
       { icon:'🔄', name:'Flipped Classroom' } ],
-    tools:['Canva','ClassDojo','Kahoot!'] },
+    tools:[
+      { icon:'🎨', name:'Canva' },
+      { icon:'✨', name:'Genially' },
+      { icon:'🧩', name:'Wordwall' },
+      { icon:'💬', name:'ClassDojo' },
+      { icon:'🗣️', name:'ARASAAC' },
+      { icon:'🎯', name:'Kahoot!' } ] },
   contact:{ kicker:'hablemos', heading:'¿Trabajamos juntos?',
     sub:'Estoy abierta a incorporarme a un proyecto educativo con alma. Escríbeme y te respondo encantada.',
     phone:'Teléfono', location:'Ubicación', city:'Pinto, Madrid, España' },
@@ -108,18 +161,21 @@ const CONTENT = {
 };
 
 const JOBS = [
-    { role:'Monitora horario ampliado', place:'Educare', dates:'2023 — Actualidad', color:'#EC8763',
-      bullets:['Supervisión, cuidado y control de grupos de Educación Infantil y Primaria'] },
-    { role:'Coordinadora de actividades extaescolares', place:'Alventus', dates:'2024 — Actualidad', color:'#F2B33D',
-      bullets:['Diseño, planificación y coordinadción de las actividades extraescolares para el curso escolar.','Gestión y apoyo al equipo de monitores; comunicación directa con centro y familias.','Seguimiento y evaluación del desarrollo de las actividadaes y propuestas de mejoras.'] },
-    { role:'Profesora particular de refuerzo - Educación Primaria', place:'PARTICULARES', dates:'2023 — Actualidad', color:'#77B197',
+    // --- Puestos en activo (hasta la actualidad) arriba ---
+    { role:'Monitora', place:'Fesd', dates:'10/2026 — Actualidad', color:'#EC8763',
+      bullets:['Acompañamiento en rutinas de alimentación, higiene y autonomía personal.','Supervisión y dinamización del tiempo de ocio.'] },
+    { role:'Profesora particular de refuerzo — Educación Primaria', place:'PARTICULARES', dates:'09/2023 — Actualidad', color:'#F2B33D',
       bullets:['Apoyo educativo individualizado.','Mejora del rendimiento académico y de los hábitos de estudio de los alumnos.'] },
-    { role:'Monitora de extraescolares', place:'Alventus', dates:'2022 — 2024', color:'#7FB0D6',
+    { role:'Monitora horario ampliado', place:'Educare', dates:'04/2023 — Actualidad', color:'#77B197',
+      bullets:['Supervisión, cuidado y control de grupos de Educación Infantil y Primaria'] },
+    // --- Puestos finalizados ---
+    { role:'Coordinadora de extraescolares', place:'Alventus', dates:'09/2022 — 05/2026', color:'#7FB0D6',
+      bullets:['Diseño, planificación y coordinadción de las actividades extraescolares para el curso escolar.','Gestión y apoyo al equipo de monitores; comunicación directa con centro y familias.','Seguimiento y evaluación del desarrollo de las actividadaes y propuestas de mejoras.'] },
+    { role:'Monitora de extraescolares', place:'Alventus', dates:'09/2022 — 09/2024', color:'#B199D8',
       bullets:['Dinamización de actividades lúdico-educativas adaptadas a distintas edades.','Fomento de la convivencia, autonomía y habitos saludables en un entorno seguro.'] },
-      //  DESDE AQUI
-    { role:'Monitora de comedores', place:'Comedores Blanco', dates:'2023 — 2024', color:'#EC8763',
+    { role:'Monitora de comedor', place:'Comedores Blanco', dates:'09/2023 — 06/2024', color:'#EC8763',
       bullets:['Acompañamiento en rutinas de alimentación, higiene y autonomía personal.','Supervisión y dinamización del tiempo de ocio antes y despues de las comidas.'] },
-    { role:'Monitora de campamentos', place:'MOMA', dates:'Verano 2023', color:'#F2B33D',
+    { role:'Monitora de campamentos', place:'MOMA', dates:'06/2022 — 09/2022', color:'#F2B33D',
       bullets:['Diseño e implementación de programas y actividades recreativas deportivas yt culturales.'] },
     { role:'Maestra de Educación Infantil', place:'CEIP Isabel La Católica', dates:'01/2022 — 06/2022', color:'#77B197',
       bullets:['Centro prefetente TEA (CEA).'] },
@@ -133,9 +189,13 @@ const EDU = [
     { type:'curso', title:'El método Montessori', org:'Universidad Camilo José Cela (UCJC)', year:'2023' },
     { type:'curso', title:'La intervención con alumnos con trastorno del espectro autista en las distintas etapas educativas', org:'Universidad Francisco de Vitoria (UFV)', year:'2023' },
     { type:'curso', title:'Manejo del bullying en el ámbito educativo', org:'Universidad Francisco de Vitoria (UFV)', year:'2023' },
+    { type:'curso', title:'Competencias y habilidades docentes', org:'Universidad Internacional de La Rioja (UNIR)', year:'2026' },
+    { type:'curso', title:'Fundamentos de Inteligencia Artificial Generativa', org:'Universidad Internacional de La Rioja (UNIR)', year:'2026' },
     //  OTROS (coche y manipulador de alimentos)
-    { type:'otro', title:'Carnet de conducir', org:'Permiso tipo B', year:'' },
-    { type:'otro', title:'Carnet de manipulador de alimentos', org:'', year:'' },
+    { type:'otro', title:'Carnet de conducir', org:'Permiso tipo B', year:'',
+      icon:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>' },
+    { type:'otro', title:'Carnet de manipulador de alimentos', org:'', year:'',
+      icon:'<path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/>' },
 ];
 
 /* Proyectos del portafolio. Datos tomados de las carpetas de proyectos/<proyecto>/info.
@@ -329,7 +389,7 @@ function render(){
     return `
     <div style="background:${m.tint};border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start${grow?';flex:1':''}">
       <span style="width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:${m.color}">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${e.icon || m.icon}</svg>
       </span>
       <div>
         <div style="font-family:'Quicksand';font-weight:700;font-size:16px;line-height:1.25;margin-bottom:2px">${esc(e.title)}</div>
@@ -338,16 +398,38 @@ function render(){
       </div>
     </div>`;
   };
-  // "otros" (carnets) se agrupan en una sola celda de la rejilla, apilados, para no dejar columnas medio vacías en escritorio.
+  // Fila compacta para un curso (escritorio). En móvil, el CSS la transforma en tarjeta.
+  const cursoRow = e => {
+    const m = EDUMETA.curso;
+    return `
+    <div class="curso-item">
+      <span class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${e.icon || m.icon}</svg></span>
+      <div class="ci-text">
+        <div class="ci-title">${esc(e.title)}</div>
+        ${e.org?`<div class="ci-org">${esc(e.org)}</div>`:''}
+      </div>
+      ${e.year?`<span class="ci-year">${esc(e.year)}</span>`:''}
+    </div>`;
+  };
+
+  const eduGroup = (label, inner) => `<div><h3 class="edu-grouptitle">${label}</h3>${inner}</div>`;
+
+  const eduTit = edu.filter(e=>e.type==='titulo');
+  const eduCursos = edu.filter(e=>e.type==='curso').slice().sort((a,b)=>(b.year||'').localeCompare(a.year||''));
   const eduOtros = edu.filter(e=>e.type==='otro');
-  const eduHtml = edu.filter(e=>e.type!=='otro').map(eduCard).join('')
-    + (eduOtros.length ? `<div style="display:flex;flex-direction:column;gap:16px;height:100%">${eduOtros.map(e=>eduCard(e,true)).join('')}</div>` : '');
+
+  const eduHtml = `
+    <div style="display:flex;flex-direction:column;gap:30px">
+      ${eduTit.length ? eduGroup('Titulaciones', `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">${eduTit.map(e=>eduCard(e)).join('')}</div>`) : ''}
+      ${eduCursos.length ? eduGroup('Cursos', `<div class="cursos-grid">${eduCursos.map(cursoRow).join('')}</div>`) : ''}
+      ${eduOtros.length ? eduGroup('Otros', `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">${eduOtros.map(e=>eduCard(e)).join('')}</div>`) : ''}
+    </div>`;
 
   const methodsList = t.skills.methods.map((m,i)=>`<li style="display:flex;align-items:flex-start;gap:11px;padding:10px 0${i<t.skills.methods.length-1?';border-bottom:1px solid var(--line)':''}">
         <span style="flex:none;margin-top:1px;font-size:16px;line-height:1.35">${m.icon}</span>
         <span style="line-height:1.35"><span style="font-family:'Quicksand';font-weight:600;font-size:15px;color:var(--ink)">${esc(m.name)}</span>${m.detail?`<span style="display:block;font-family:'Nunito';font-size:13px;color:var(--ink);opacity:.6">${esc(m.detail)}</span>`:''}</span>
       </li>`).join('');
-  const toolsChips = t.skills.tools.map(x=>`<span style="background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:'Quicksand';font-weight:600;font-size:14px">${esc(x)}</span>`).join('');
+  const toolsChips = t.skills.tools.map(x=>`<span style="display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-family:'Quicksand';font-weight:600;font-size:15px"><span style="width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:17px;line-height:1;flex:none">${x.icon}</span>${esc(x.name)}</span>`).join('');
 
   // El carrusel/visor NO muestra la portada (images[0]); solo las fotos numeradas. La portada se usa solo como imagen de la tarjeta.
   const modalImgs = openProj ? (openProj.images || []).slice(1) : [];
@@ -396,25 +478,25 @@ function render(){
       <a class="navlink" href="#formacion" style="color:var(--ink);opacity:.75">${esc(t.nav.education)}</a>
       <a class="navlink" href="#portafolio" style="color:var(--ink);opacity:.75">${esc(t.nav.portfolio)}</a>
       <a class="navlink" href="#habilidades" style="color:var(--ink);opacity:.75">${esc(t.nav.skills)}</a>
-      <a href="#contacto" style="background:var(--coral);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;box-shadow:0 6px 16px rgba(236,135,99,.35)">${esc(t.nav.contact)}</a>
+      <a href="#contacto" class="cta-latido" style="background:var(--coral);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;box-shadow:0 6px 16px rgba(236,135,99,.35)">${esc(t.nav.contact)}</a>
     </div>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
 <header id="inicio" style="position:relative;padding:clamp(120px,16vh,168px) clamp(16px,4vw,40px) clamp(56px,9vh,96px)">
-  <svg viewBox="0 0 200 200" style="position:absolute;top:6%;right:-40px;width:min(46vw,430px);opacity:.5;z-index:0;animation:floaty 9s ease-in-out infinite" aria-hidden="true"><path fill="#F6D9A8" d="M44,-63C57,-54,67,-42,71,-28C75,-14,73,2,68,17C63,32,54,45,42,55C29,64,15,69,-1,71C-17,72,-34,70,-47,61C-60,52,-69,36,-73,19C-76,2,-74,-16,-66,-30C-58,-45,-44,-56,-30,-64C-15,-71,1,-74,16,-73C31,-72,31,-72,44,-63Z" transform="translate(100 100)"/></svg>
-  <svg viewBox="0 0 200 200" style="position:absolute;bottom:-30px;left:-50px;width:min(38vw,340px);opacity:.45;z-index:0" aria-hidden="true"><path fill="#CDE3D6" d="M39,-57C52,-49,64,-40,70,-27C76,-14,76,3,70,17C64,31,53,42,40,52C27,62,14,71,-2,74C-18,77,-36,74,-49,64C-62,54,-70,37,-73,20C-76,3,-74,-15,-66,-29C-58,-43,-44,-53,-30,-61C-16,-69,-1,-75,13,-73C27,-71,27,-65,39,-57Z" transform="translate(100 100)"/></svg>
-  <div style="max-width:1120px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,72px);align-items:center">
-    <div style="animation:fadeUp .6s ease both">
+  <svg class="blob-a" viewBox="0 0 200 200" style="position:absolute;top:6%;right:-40px;width:min(46vw,430px);opacity:.5;z-index:0" aria-hidden="true"><path fill="#F6D9A8" d="M44,-63C57,-54,67,-42,71,-28C75,-14,73,2,68,17C63,32,54,45,42,55C29,64,15,69,-1,71C-17,72,-34,70,-47,61C-60,52,-69,36,-73,19C-76,2,-74,-16,-66,-30C-58,-45,-44,-56,-30,-64C-15,-71,1,-74,16,-73C31,-72,31,-72,44,-63Z" transform="translate(100 100)"/></svg>
+  <svg class="blob-b" viewBox="0 0 200 200" style="position:absolute;bottom:-30px;left:-50px;width:min(38vw,340px);opacity:.45;z-index:0" aria-hidden="true"><path fill="#CDE3D6" d="M39,-57C52,-49,64,-40,70,-27C76,-14,76,3,70,17C64,31,53,42,40,52C27,62,14,71,-2,74C-18,77,-36,74,-49,64C-62,54,-70,37,-73,20C-76,3,-74,-15,-66,-29C-58,-43,-44,-53,-30,-61C-16,-69,-1,-75,13,-73C27,-71,27,-65,39,-57Z" transform="translate(100 100)"/></svg>
+  <div class="hero-grid" style="max-width:1120px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,72px);align-items:center">
+    <div class="hero-text" style="animation:fadeUp .6s ease both">
       <div style="font-family:'Caveat';font-size:28px;color:var(--coral2);font-weight:700;transform:rotate(-2deg);margin-bottom:4px">${esc(t.hero.eyebrow)}</div>
-      <h1 style="font-family:'Quicksand';font-weight:700;font-size:clamp(38px,6.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px">Nadia Monge</h1>
+      <h1 class="hero-name" style="font-family:'Quicksand';font-weight:700;font-size:clamp(38px,6.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px">Nadia Monge</h1>
       <div style="display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-family:'Quicksand';font-weight:600;font-size:16px;box-shadow:0 4px 14px rgba(65,52,41,.06)">
         <span style="width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none"></span>${esc(t.hero.title)}
       </div>
       <p style="font-size:clamp(16px,1.8vw,19px);color:var(--muted);max-width:33ch;margin:22px 0 30px;line-height:1.65">${esc(t.hero.tagline)}</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <a href="#contacto" style="background:var(--coral);color:#fff;font-family:'Quicksand';font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(236,135,99,.38);display:inline-flex;align-items:center;gap:9px">
+      <div class="hero-cta" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#contacto" class="cta-latido" style="background:var(--coral);color:#fff;font-family:'Quicksand';font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(236,135,99,.38);display:inline-flex;align-items:center;gap:9px">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
           ${esc(t.hero.ctaContact)}
         </a>
@@ -424,10 +506,10 @@ function render(){
         </a>
       </div>
     </div>
-    <div style="position:relative;justify-self:center;animation:popIn .7s ease both">
-      <svg viewBox="0 0 200 200" style="position:absolute;inset:-8% -6% -6% -8%;width:112%;height:112%;z-index:0" aria-hidden="true"><path fill="#EC8763" d="M45,-64C57,-55,64,-40,69,-25C74,-9,76,8,71,23C66,38,54,51,40,60C25,68,8,72,-9,72C-27,72,-44,68,-56,57C-68,46,-74,28,-75,10C-76,-8,-72,-27,-62,-41C-52,-55,-36,-64,-20,-69C-4,-74,13,-74,45,-64Z" transform="translate(100 100)"/></svg>
-      <div style="position:relative;z-index:1;width:clamp(230px,32vw,320px);height:clamp(230px,32vw,320px)">
-        <img src="img/avatar.jpeg" alt="Foto de Nadia Monge" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+    <div class="hero-photo" style="position:relative;justify-self:center;animation:popIn .7s ease both">
+      <svg class="avatar-blob" viewBox="0 0 200 200" style="position:absolute;inset:-8% -6% -6% -8%;width:112%;height:112%;z-index:0" aria-hidden="true"><path fill="#EC8763" d="M45,-64C57,-55,64,-40,69,-25C74,-9,76,8,71,23C66,38,54,51,40,60C25,68,8,72,-9,72C-27,72,-44,68,-56,57C-68,46,-74,28,-75,10C-76,-8,-72,-27,-62,-41C-52,-55,-36,-64,-20,-69C-4,-74,13,-74,45,-64Z" transform="translate(100 100)"/></svg>
+      <div class="avatar-wrap" style="position:relative;z-index:1;width:clamp(230px,32vw,320px);height:clamp(230px,32vw,320px)">
+        <img class="avatar-img" src="img/avatar.jpeg" alt="Foto de Nadia Monge" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
       </div>
     </div>
   </div>
@@ -498,9 +580,7 @@ function render(){
       <span style="height:1px;flex:1;background:var(--line)"></span>
     </div>
     <h2 style="font-family:'Quicksand';font-weight:700;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin:0 0 30px;line-height:1.1">${esc(t.edu.heading)}</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
-      ${eduHtml}
-    </div>
+    ${eduHtml}
   </div>
 </section>
 
@@ -529,13 +609,13 @@ function render(){
     </div>
     <h2 style="font-family:'Quicksand';font-weight:700;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin:0 0 30px;line-height:1.1">${esc(t.skills.heading)}</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-      <div style="background:var(--bg2);border-radius:16px;padding:22px 24px">
+      <div style="background:var(--bg2);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column">
         <h3 style="font-family:'Quicksand';font-weight:700;font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:50%;background:var(--coral)"></span>${esc(t.skills.methTitle)}</h3>
-        <ul style="list-style:none;margin:0;padding:0">${methodsList}</ul>
+        <ul style="list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between">${methodsList}</ul>
       </div>
-      <div style="background:var(--bg2);border-radius:16px;padding:22px 24px">
+      <div style="background:var(--bg2);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column">
         <h3 style="font-family:'Quicksand';font-weight:700;font-size:17px;margin:0 0 16px;display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:50%;background:var(--honey)"></span>${esc(t.skills.toolsTitle)}</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:9px">${toolsChips}</div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px">${toolsChips}</div>
       </div>
     </div>
   </div>
@@ -543,7 +623,7 @@ function render(){
 
 <!-- ================= CONTACTO ================= -->
 <section id="contacto" style="padding:clamp(52px,9vh,96px) clamp(16px,4vw,40px);position:relative;overflow:hidden">
-  <svg viewBox="0 0 200 200" style="position:absolute;top:-40px;right:-30px;width:min(40vw,360px);opacity:.4;z-index:0" aria-hidden="true"><path fill="#F6D9A8" d="M42,-60C54,-51,62,-38,67,-24C72,-9,74,7,69,22C64,37,52,49,38,58C24,67,8,72,-8,72C-24,72,-40,66,-52,55C-63,44,-70,28,-72,11C-74,-6,-70,-24,-61,-38C-52,-52,-38,-62,-23,-67C-8,-72,8,-72,42,-60Z" transform="translate(100 100)"/></svg>
+  <svg class="blob-c" viewBox="0 0 200 200" style="position:absolute;top:-40px;right:-30px;width:min(40vw,360px);opacity:.4;z-index:0" aria-hidden="true"><path fill="#F6D9A8" d="M42,-60C54,-51,62,-38,67,-24C72,-9,74,7,69,22C64,37,52,49,38,58C24,67,8,72,-8,72C-24,72,-40,66,-52,55C-63,44,-70,28,-72,11C-74,-6,-70,-24,-61,-38C-52,-52,-38,-62,-23,-67C-8,-72,8,-72,42,-60Z" transform="translate(100 100)"/></svg>
   <div style="max-width:760px;margin:0 auto;position:relative;z-index:1;text-align:center">
     <div style="font-family:'Caveat';font-size:26px;color:var(--coral2);font-weight:700">${esc(t.contact.kicker)}</div>
     <h2 style="font-family:'Quicksand';font-weight:700;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.02em;margin:4px 0 14px;line-height:1.08">${esc(t.contact.heading)}</h2>
@@ -612,6 +692,30 @@ window.addEventListener('keydown', e=>{
     showSlide(state.slide + (e.key==='ArrowRight'?1:-1)); startAuto();
   }
 });
+
+/* ================= BURBUJAS DE FONDO ================= */
+/* Capa fija tras el contenido (#bg-bubbles). Varias burbujas con tamaño, color,
+   posición, trayectoria, duración y retardo aleatorios, que se desplazan por el
+   viewport apareciendo y desvaneciéndose. Viven fuera de #app para que render() no las borre. */
+(function(){
+  const layer = document.getElementById('bg-bubbles');
+  if(!layer) return;
+  const tints = ['236,135,99','242,179,61','119,177,151','127,176,214','177,153,216'];
+  const anims = ['bubRise','bubCrossLR','bubCrossRL'];
+  const N = 16;
+  let html = '';
+  for(let i=0;i<N;i++){
+    const size  = 40 + Math.random()*120;        // 40–160px
+    const tint  = tints[i % tints.length];
+    const anim  = anims[i % anims.length];
+    const dur   = 20 + Math.random()*26;          // 20–46s
+    const delay = -Math.random()*dur;             // negativo: ya en movimiento al cargar
+    const left  = Math.random()*100;              // vw
+    const top   = Math.random()*100;              // vh
+    html += `<span class="bubble" style="width:${size}px;height:${size}px;left:${left}vw;top:${top}vh;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(${tint},.4));animation:${anim} ${dur}s linear ${delay}s infinite"></span>`;
+  }
+  layer.innerHTML = html;
+})();
 
 render();
 </script>
